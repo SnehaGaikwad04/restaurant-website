@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites - Restaurant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-utensils"></i> Delicious Bites</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Delicious Bites</h1>
+            <p>Experience the finest dining with exceptional service</p>
+            <button class="btn-custom" onclick="showFeatures()">Order Now</button>
+            <button class="btn-custom" onclick="openReservationModal()">Reserve Table</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card" onclick="selectOrderType('dine-in')">
+                        <div class="feature-icon">
+                            <i class="fas fa-chair"></i>
+                        </div>
+                        <h3>Dine In</h3>
+                        <p>Enjoy our cozy ambiance with family and friends. Reserve your table now!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card" onclick="selectOrderType('takeaway')">
+                        <div class="feature-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3>Take Away</h3>
+                        <p>Order your favorite dishes and pick them up at your convenience.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card" onclick="selectOrderType('delivery')">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Home Delivery</h3>
+                        <p>Get your delicious meals delivered right to your doorstep.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Special Menu For You</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://i.pinimg.com/1200x/e9/f2/6d/e9f26de8c78121b5b7c380f386c3fdbe.jpg" alt="Butter Chicken">
+                        <h4>Butter Chicken</h4>
+                        <p>Creamy tomato curry with tender chicken pieces</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">₹350</div>
+                            <button class="btn-custom" style="padding: 10px 25px; font-size: 1rem;">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://i.pinimg.com/736x/be/9c/50/be9c5060a8bf1bfbaf2afb514808bf4f.jpg" alt="Biryani">
+                        <h4>Chicken Biryani</h4>
+                        <p>Aromatic basmati rice with spiced chicken</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">₹280</div>
+                            <button class="btn-custom" style="padding: 10px 25px; font-size: 1rem;">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://i.pinimg.com/1200x/b5/e8/85/b5e885eebeb896bd54eb5388962ce557.jpg" alt="Paneer Tikka">
+                        <h4>Paneer Tikka</h4>
+                        <p>Grilled cottage cheese with Indian spices</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">₹220</div>
+                            <button class="btn-custom" style="padding: 10px 25px; font-size: 1rem;">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://i.pinimg.com/1200x/db/dc/88/dbdc88944ce4ae13bb6c739fd524d240.jpg" alt="Masala Dosa">
+                        <h4>Masala Dosa</h4>
+                        <p>Crispy rice crepe with spiced potato filling</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">₹120</div>
+                            <button class="btn-custom" style="padding: 10px 25px; font-size: 1rem;">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://i.pinimg.com/736x/b1/3b/7c/b13b7c679f089ec0e996509faf583fa6.jpg" alt="Dal Makhani">
+                        <h4>Dal Makhani</h4>
+                        <p>Creamy black lentils cooked with butter</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">₹180</div>
+                            <button class="btn-custom" style="padding: 10px 25px; font-size: 1rem;">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="Veg Dum Biryani.jpeg" alt="Tandoori Chicken">
+                        <h4>Veg Dum Biryani</h4>
+                        <p>Aromatic basmati rice with spiced paneer</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">₹320</div>
+                            <button class="btn-custom" style="padding: 10px 25px; font-size: 1rem;">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <img src="delivery boy.jpg" alt="Chef" class="about-img">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="section-title" style="text-align: left;">About Us - We provid quality drivers to deliver fast </h2>
+                    <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 20px;">
+                        Fast became a fully-fledgling and promise courier and people, with more than 100,000 couriers, drivers and riders.
+                    </p>
+                    <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 30px;">
+                        We are committed to providing the best dining experience with fresh ingredients and exceptional service. Our chefs are passionate about creating delicious meals that bring joy to every customer.
+                    </p>
+                    <button class="btn-custom">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Special Chefs Section -->
+    <section class="chefs-section">
+        <div class="container">
+            <h2 class="section-title">Our Special Chefs</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 50px; font-size: 1.1rem;">
+                Team of the right talent who equipped talent to serve coffee but that to make cooking more accessible for everyone.
+            </p>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="chef-card">
+                        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=400" alt="Chef">
+                        <h4>Ken Forlee</h4>
+                        <p>Head Chef</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="chef-card">
+                        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=400" alt="Chef">
+                        <h4>Maria Fergus</h4>
+                        <p>Sous Chef</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="chef-card">
+                        <img src="https://i.pinimg.com/736x/5b/4d/c0/5b4dc05853600986f9eae45fffbcc9fb.jpg" alt="Chef">
+                        <h4>Marília Lefosse</h4>
+                        <p>Pastry Chef</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="chef-card">
+                        <img src="https://i.pinimg.com/1200x/c0/2f/67/c02f67d25d9666f6e5691ebc32123543.jpg" alt="Chef">
+                        <h4>Jane Mark</h4>
+                        <p>Grill Master</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section">
+        <div class="container">
+            <h2 class="section-title">Blog - Our Latest News</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 50px; font-size: 1.1rem;">
+                Here are some interesting blog tips, tricks and reviews about food and passion from these people
+            </p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Blog">
+                        <div class="blog-content">
+                            <h4>Better Than Takeout Kung Pao</h4>
+                            <p>This spicy, tangy and overall flavorful dish served in Sichuan-style kung chicken style Thai sauce...</p>
+                            <a href="#" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Blog">
+                        <div class="blog-content">
+                            <h4>The Best Superb Soy Broccoli</h4>
+                            <p>Even pro-level oven-roasted garlic with rich lemon and long-stemming with garlic in like a winner...</p>
+                            <a href="#" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554" alt="Blog">
+                        <div class="blog-content">
+                            <h4>Better Than Tapered Sesame Noodles</h4>
+                            <p>This super easy version of new stories is a hit, Basically your cooked chicken taste...</p>
+                            <a href="#" class="read-more">READ MORE <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box">
+                <h2>Join Our Member And Get Discount Up to 50%</h2>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter Your Email Address" class="newsletter-input">
+                    <button class="btn-custom">SIGN UP</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Modal -->
+    <div class="modal fade" id="reservationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reserve Your Table</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reservationForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="Enter your phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Time</label>
+                            <input type="time" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Number of Guests</label>
+                            <select class="form-control" required>
+                                <option>1 Person</option>
+                                <option>2 People</option>
+                                <option>3 People</option>
+                                <option>4 People</option>
+                                <option>5+ People</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Special Requests</label>
+                            <textarea class="form-control" rows="3" placeholder="Any special requirements?"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-custom" onclick="submitReservation()">Confirm Reservation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal for Dine-in with Table Reservation -->
+    <div class="modal fade" id="dineInModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Dine In - Reserve Table?</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p style="font-size: 1.2rem; margin-bottom: 30px;">Would you like to reserve a table for dine-in?</p>
+                    <button class="btn-custom" onclick="openReservationFromDineIn()">Yes, Reserve Table</button>
+                    <button class="btn-custom" onclick="continueWithoutReservation()" style="margin: 10px; padding: 15px 40px;">No, Just Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <h3>Delicious Bites</h3>
+            <p>123 Food Street, City Center, State 12345</p>
+            <p>Phone: (123) 456-7890 | Email: info@deliciousbites.com</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2024 Delicious Bites. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to open reservation modal
+        function openReservationModal() {
+            var modal = new bootstrap.Modal(document.getElementById('reservationModal'));
+            modal.show();
+        }
+
+        // Function to show features section
+        function showFeatures() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Function to select order type
+        function selectOrderType(type) {
+            if (type === 'dine-in') {
+                var modal = new bootstrap.Modal(document.getElementById('dineInModal'));
+                modal.show();
+            } else if (type === 'takeaway') {
+                alert('Take Away ordering coming soon! You can place your order and pick it up at the restaurant.');
+            } else if (type === 'delivery') {
+                alert('Home Delivery ordering coming soon! We will deliver your food right to your doorstep.');
+            }
+        }
+
+        // Function to open reservation from dine-in
+        function openReservationFromDineIn() {
+            var dineInModal = bootstrap.Modal.getInstance(document.getElementById('dineInModal'));
+            dineInModal.hide();
+            setTimeout(function() {
+                openReservationModal();
+            }, 300);
+        }
+
+        // Function to continue without reservation
+        function continueWithoutReservation() {
+            var modal = bootstrap.Modal.getInstance(document.getElementById('dineInModal'));
+            modal.hide();
+            alert('Great! You can walk in and place your order at the restaurant.');
+        }
+
+        // Function to submit reservation
+        function submitReservation() {
+            alert('Thank you! Your table reservation has been confirmed. We look forward to serving you!');
+            var modal = bootstrap.Modal.getInstance(document.getElementById('reservationModal'));
+            modal.hide();
+            document.getElementById('reservationForm').reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
