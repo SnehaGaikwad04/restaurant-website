@@ -12,42 +12,65 @@ body {
 
 /* Navigation Bar */
 .navbar {
-    background-color: rgba(233, 202, 0, 0.0);
-    padding: 1rem 0;
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
+    padding: 1rem 0;
+    background: transparent;
 }
 
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    /* Progressive mask */
+    mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,0.7) 50%,
+        rgba(0,0,0,0) 100%);
+        
+    -webkit-mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,0.7) 50%,
+        rgba(0,0,0,0) 100%);
+
+    z-index: -1;   /* 👈 THIS IS IMPORTANT */
+}
+
+
 .navbar-brand {
-    color: #000000;
+    color: #ffffff;
     font-size: 1.8rem;
     font-weight: bold;
 }
 
 .navbar-nav .nav-link {
-    color: #000000;
+    color: #ffffff;
     margin: 0 15px;
     font-size: 1.1rem;
-    text-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px;
+    /* text-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px; */
 }
 
 .navbar-nav .nav-link:hover {
-    color: #ffffff;
+    color: #482a00;
 }
 
 /* Hero Section */
 .hero-section {
-    background: linear-gradient(rgba(233, 202, 0, 0.2), rgba(233, 202, 0, 0.0)), url('restaurant\ yellow.jpg');
+    background: linear-gradient(rgba(233, 202, 0, 0.2), rgba(233, 202, 0, 0.0)), url('hero\ img.jpg');
     background-size: cover;
     background-position: center;
     height: 700px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
     text-align: center;
     margin-top: 0;
     position: relative;
@@ -63,13 +86,13 @@ body {
 .hero-content p {
     font-size: 1.5rem;
     margin-bottom: 30px;
-    text-shadow: 2px 0px 9px rgba(0, 0, 0, 8);
+    /* text-shadow: 2px 0px 9px rgba(0, 0, 0, 8); */
     color: #ffffff;
 }
 
 .btn-custom {
-    background-color: #f2bf26;
-    color: white;
+    background-color: #ffffff;
+    color: #f2bf26;
     padding: 15px 40px;
     font-size: 1.2rem;
     border: none;
@@ -80,7 +103,8 @@ body {
 }
 
 .btn-custom:hover {
-    background-color: #8CC850;
+    background-color: #f2bf26;
+    color: #ffffff;
     transform: scale(1.05);
 }
 
@@ -142,12 +166,12 @@ body {
     padding: 20px;
     border-radius: 10px;
     margin-bottom: 30px;
-    transition: all 0.3s;
+    /* transition: all 0.3s; */
 }
 
-.menu-item:hover {
+/* .menu-item:hover {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-}
+} */
 
 .menu-item img {
     width: 100%;
@@ -167,6 +191,25 @@ body {
     font-size: 1.3rem;
     font-weight: bold;
 }
+
+.btn-view-menu {
+    display: inline-block;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    background: transparent;
+    border: 2px solid gold;
+    color: gold;
+    transition: 0.3s ease;
+}
+
+.btn-view-menu:hover {
+    background: gold;
+    color: black;
+    transform: scale(1.05);
+}
+
 
 .rating {
     color: #f2bf26;
@@ -278,7 +321,7 @@ body {
 }
 
 .read-more:hover {
-    color: #8CC850;
+    color: #482a00;
 }
 
 /* Newsletter Section */
